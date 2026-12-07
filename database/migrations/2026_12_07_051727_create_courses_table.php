@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->enum('type', ['upscale', 'reload','safety']);
             $table->integer('duration_hours')->default(72);
-            $table->integer('price',10,2)->default(0);
+            $table->decimal('price', 10, 2)->default(0);
             $table->string('image')->nullable();
             $table->timestamps();
         });

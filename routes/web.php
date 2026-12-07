@@ -23,8 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout',[UserController::class,'logout'])->name('logout');
     Route::get('/dashboard',[DashboardController::class,'index'])->name('dashboard');
     Route::get('/application',[ApplicationController::class,'create'])->name('application.create');
-    Route::post('/application',[ApplicationController::class,'store'])->name('store');
-    Route::post('/review',[ReviewController::class, 'store'])->name('store');
+    Route::post('/application',[ApplicationController::class,'store'])->name('application.store');
+    Route::post('/review',[ReviewController::class, 'store'])->name('review.store');
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/',[AdminController::class,'index'])->name('index');
